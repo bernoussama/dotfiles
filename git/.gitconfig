@@ -8,3 +8,7 @@
 	gpgsign = true
 [branch]
 	sort = -committerdate
+[core]
+	autocrlf = input
+[push]
+	autoSetupRemote = true

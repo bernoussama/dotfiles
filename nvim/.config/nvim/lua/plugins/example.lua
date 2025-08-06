@@ -73,6 +73,10 @@ return {
         -- pyright will be automatically installed with mason and loaded with lspconfig
         pyright = {},
       },
+      inlay_hints = {
+        enabled = false,
+        exclude = { "js", "py" }, -- filetypes for which you don't want to enable inlay hints
+      },
     },
   },
 

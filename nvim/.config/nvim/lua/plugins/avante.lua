@@ -1,31 +1,34 @@
 return {
   "yetone/avante.nvim",
   event = "VeryLazy",
-  lazy = false,
+  lazy = true,
   version = false, -- set this if you want to always pull the latest change
   opts = {
     -- add any opts here
     --
     provider = "copilot",
-    copilot = {
-      endpoint = "https://api.githubcopilot.com/",
-      -- model = "gemini-2.0-flash-001", -- "claude-3.5-sonnet",
-      model = "claude-3.5-sonnet",
-      proxy = nil, -- [protocol://]host[:port] Use this proxy
-      allow_insecure = false, -- Do not allow insecure server connections
-      timeout = 30000, -- Timeout in milliseconds
-      temperature = 0.1, -- kinda creative
-      -- max_tokens = 8192,
-      max_tokens = 50000,
-    },
-    mappings = {
-      submit = {
-        normal = "<CR>",
-        insert = "<C-CR>",
+    providers = {
+
+      copilot = {
+        endpoint = "https://api.githubcopilot.com/",
+        -- model = "gemini-2.0-flash-001", -- "claude-3.5-sonnet",
+        model = "claude-sonnet-4",
+        -- proxy = nil, -- [protocol://]host[:port] Use this proxy
+        -- allow_insecure = false, -- Do not allow insecure server connections
+        -- timeout = 30000, -- Timeout in milliseconds
+        -- temperature = 0.1, -- kinda creative
+        -- max_tokens = 8192,
+        -- max_tokens = 90000,
       },
-    },
-    behaviour = {
-      enable_token_counting = false, -- Whether to enable token counting. Default to true.
+      mappings = {
+        submit = {
+          normal = "<CR>",
+          insert = "<C-CR>",
+        },
+      },
+      behaviour = {
+        enable_token_counting = false, -- Whether to enable token counting. Default to true.
+      },
     },
   },
   -- if you want to build from source then do `make BUILD_FROM_SOURCE=true`
